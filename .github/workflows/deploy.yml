@@ -40,7 +40,4 @@ jobs:
             **/.git*
             **/.git*/**
             **/node_modules/**
-            src/**
-            pages/**
-            app/**
             README.md
