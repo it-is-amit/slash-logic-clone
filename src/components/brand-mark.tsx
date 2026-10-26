@@ -1,35 +1,31 @@
+import Image from "next/image";
+
 type BrandMarkProps = {
-  href?: string;
   tone?: "light" | "dark";
 };
 
-export function BrandMark({ href = "#top", tone = "light" }: BrandMarkProps) {
-  const wordColor = tone === "dark" ? "text-foreground" : "text-hero-foreground";
+export function BrandMark({ tone = "light" }: BrandMarkProps) {
+  const wordColor =
+    tone === "dark" ? "text-foreground" : "text-hero-foreground";
 
   return (
     <a
       className={`group inline-flex shrink-0 items-center gap-3 whitespace-nowrap ${wordColor}`}
-      href={href}
+      href="#top"
       aria-label="Slash Logic home"
     >
-      <svg
-        className="size-8 text-primary transition duration-300 group-hover:-rotate-6 group-hover:text-accent-foreground sm:size-9"
-        viewBox="0 0 44 44"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M15.2 5.5H7.7a2.2 2.2 0 0 0-2.2 2.2v7.5M28.8 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v7.5M38.5 28.8v7.5a2.2 2.2 0 0 1-2.2 2.2h-7.5M15.2 38.5H7.7a2.2 2.2 0 0 1-2.2-2.2v-7.5"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-card p-1 shadow-sm ring-1 ring-border/70 transition-transform duration-300 group-hover:scale-105 sm:size-11">
+        <Image
+          src="/slash-logic-logo-mark.png"
+          alt=""
+          width={509}
+          height={379}
+          sizes="44px"
+          className="h-6 w-8 object-contain sm:h-7 sm:w-9"
         />
-        <path d="M26.5 8.8 17.5 35.2" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
-        <circle cx="27.1" cy="8.6" r="2.1" fill="currentColor" />
-        <circle cx="16.9" cy="35.4" r="2.1" fill="currentColor" />
-      </svg>
-      <span className="text-sm font-semibold tracking-wide sm:text-base">
-        Slash <span className="mx-1 font-normal text-primary">/</span> Logic
+      </span>
+      <span className="font-display text-base font-semibold tracking-tight sm:text-lg">
+        Slash Logic
       </span>
     </a>
   );
