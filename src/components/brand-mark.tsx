@@ -14,6 +14,7 @@ export function BrandMark({ tone = "light" }: BrandMarkProps) {
       href="#top"
       aria-label="Slash Logic home"
     >
+      
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-card p-1 shadow-sm ring-1 ring-border/70 transition-transform duration-300 group-hover:scale-105 sm:size-11">
         <Image
           src="/slash-logic-logo-mark.png"
