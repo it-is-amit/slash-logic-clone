@@ -43,7 +43,7 @@ export function HeroSection() {
             </h1>
             <p className="hero-enter hero-enter-delay-3 mt-5 max-w-xl text-base leading-relaxed text-hero-muted sm:mt-6 sm:text-lg lg:text-xl">
               Websites, online stores, custom software, mobile apps and digital
-              marketing for businesses across India.
+              marketing for businesses.
             </p>
             <div className="hero-enter hero-enter-delay-4 mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <a
