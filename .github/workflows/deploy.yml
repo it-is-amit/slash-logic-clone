@@ -26,8 +26,12 @@ jobs:
       - name: Build Next.js application
         run: npm run build
 
-      - name: Create restart file for cPanel
-        run: mkdir -p tmp && touch tmp/restart.txt
+      - name: Copy static CSS/JS to public folder
+        run: mkdir -p public/_next && cp -r .next/static public/_next/
+
+      - name: Create or Update Restart File
+        # Isse Passenger ko pata chalta hai ki naya code aaya hai
+        run: mkdir -p tmp && echo $(date) > tmp/restart.txt
 
       - name: Sync files via FTP to cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -36,8 +40,13 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ./
+          git-file-ignore: false # .gitignore ko ignore karein taaki .next upload ho sake
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
+            **/.next/cache/**  # Cache upload nahi karni (varna reflect nahi hoga)
+            src/**
+            pages/**
+            app/**
             README.md
