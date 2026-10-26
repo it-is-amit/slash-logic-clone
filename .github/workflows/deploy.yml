@@ -27,10 +27,11 @@ jobs:
         run: npm run build
 
       - name: Copy static CSS/JS to public folder
-        run: mkdir -p public/_next && cp -r .next/static public/_next/
+        run: |
+          mkdir -p public/_next
+          cp -r .next/static public/_next/
 
       - name: Create or Update Restart File
-        # Isse Passenger ko pata chalta hai ki naya code aaya hai
         run: mkdir -p tmp && echo $(date) > tmp/restart.txt
 
       - name: Sync files via FTP to cPanel
@@ -40,12 +41,12 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ./
-          git-file-ignore: false # .gitignore ko ignore karein taaki .next upload ho sake
+          git-file-ignore: false
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
-            **/.next/cache/**  # Cache upload nahi karni (varna reflect nahi hoga)
+            **/.next/cache/**
             src/**
             pages/**
             app/**
