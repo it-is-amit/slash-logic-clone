@@ -178,6 +178,7 @@
   }
 }
 
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-float {
     animation: float-soft 7s ease-in-out infinite;
