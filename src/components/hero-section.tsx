@@ -35,7 +35,7 @@ export function HeroSection() {
               id="hero-title"
             >
               <span className="hero-enter hero-enter-delay-1 block">
-                Websites to mobile apps.
+                Websites to apps.
               </span>
               <span className="hero-enter hero-enter-delay-2 block text-accent">
                 Built for business.

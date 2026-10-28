@@ -57,3 +57,5 @@ jobs:
             README.md
             .env*
             cgi-bin/**
+            .htaccess*
+            .env.example*
