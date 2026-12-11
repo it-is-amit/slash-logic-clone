@@ -607,6 +607,8 @@ export const projects: Project[] = [
     title: "Two-wheeler service, easy to book.",
     description:
       "A multi-brand bike servicing and repair website with online booking, service packages and city hubs across Pune, Hyderabad and Bengaluru.",
+    image: "/projects/vahan-junction.jpg",
+    alt: "Vahan Junction website homepage showing a motorcycle in a service workshop",
     url: "https://vahanjunction.com/",
     service: "Website development",
     industry: "Automotive services",
@@ -619,6 +621,8 @@ export const projects: Project[] = [
     title: "Specialist care, easier to reach.",
     description:
       "A multi-specialty hospital website in Kota with doctor profiles, department pages and online appointment booking.",
+    image: "/projects/luv-kush-nursing-home.jpg",
+    alt: "Luv Kush Nursing Home website homepage with two doctors and appointment buttons",
     url: "https://lknhkota.com/",
     service: "Website development",
     industry: "Healthcare",
@@ -631,6 +635,8 @@ export const projects: Project[] = [
     title: "Construction, skills and CSR in one place.",
     description:
       "A corporate website for a Baran-based company working across construction, skill development and CSR projects.",
+    image: "/projects/ramsiya-advance-skills.jpg",
+    alt: "Ramsiya Advance Skills website homepage with a construction site hero image",
     url: "https://ramsiya.com/",
     service: "Website development",
     industry: "Construction & skill development",
@@ -643,6 +649,8 @@ export const projects: Project[] = [
     title: "Infrastructure and skilling, explained clearly.",
     description:
       "A corporate website covering civil infrastructure work — water treatment plants, roads and buildings — alongside skill development programmes.",
+    image: "/projects/highway-agro-india.jpg",
+    alt: "Highway Agro India website homepage with a building photographed from below",
     url: "https://agroindiaab.com/",
     service: "Website development",
     industry: "Infrastructure & skill development",
@@ -655,6 +663,8 @@ export const projects: Project[] = [
     title: "A secure sign-in for staff.",
     description:
       "A staff login portal for Alson Pharma Private Limited, with email sign-in and password reset.",
+    image: "/projects/alson-pharma.jpg",
+    alt: "Alson Pharma Private Limited logo",
     url: "https://alsonpharma.in/login",
     service: "Software development",
     industry: "Pharmaceuticals",
@@ -667,6 +677,8 @@ export const projects: Project[] = [
     title: "Courses, admissions and campus life.",
     description:
       "A website for Bal Krishan Institute of Technology, Kota — courses, admissions, training and placement, plus campus news and events.",
+    image: "/projects/bkit-kota.jpg",
+    alt: "Bal Krishna Institute of Technology website homepage showing the campus building",
     url: "https://bkitkota.com/",
     service: "Website development",
     industry: "Education",
