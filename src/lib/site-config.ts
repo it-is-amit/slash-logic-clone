@@ -1,14 +1,27 @@
-const configuredNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
-const rawNumber = configuredNumber || "9876543210";
-const nationalNumber = rawNumber.startsWith("0") && rawNumber.length === 11 ? rawNumber.slice(1) : rawNumber;
+/**
+ * Site settings.
+ *
+ * Contact details are hardcoded here on purpose: they are real business
+ * details that have to stay identical across every page, so they live in
+ * this one file instead of environment variables.
+ */
+export const contactDetails = {
+  whatsappNumber: "919602010307",
+  whatsappDisplayNumber: "+91 96020 10307",
+  phoneHref: "tel:+919602010307",
+  emails: [
+    { label: "Projects", address: "slashlogickota@gmail.com" },
+    { label: "General", address: "Info@slaslashlogi.in" },
+  ],
+} as const;
 
-export const whatsappNumber =
-  nationalNumber.length === 10 ? `91${nationalNumber}` : nationalNumber;
+export const whatsappNumber = contactDetails.whatsappNumber;
 
-export const whatsappDisplayNumber =
-  whatsappNumber.startsWith("91") && whatsappNumber.length === 12
-    ? `+91 ${whatsappNumber.slice(2, 7)} ${whatsappNumber.slice(7)}`
-    : `+${whatsappNumber}`;
+export const whatsappDisplayNumber = contactDetails.whatsappDisplayNumber;
+
+export const emails = contactDetails.emails;
+
+export const primaryEmail = contactDetails.emails[0].address;
 
 export const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   "Hi Slash Logic, I would like to know more about your services.",

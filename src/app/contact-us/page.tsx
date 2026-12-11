@@ -1,10 +1,10 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/container";
 import { PageIntro } from "@/components/page-intro";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { whatsappHref } from "@/lib/site-config";
+import { emails, whatsappDisplayNumber, whatsappHref } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Contact Slash Logic | Start a Conversation",
@@ -64,6 +64,24 @@ export default function ContactPage() {
               </div>
             </div>
           </aside>
+        </Container>
+        <Container className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <a className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-5 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={whatsappHref} target="_blank" rel="noreferrer">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-whatsapp/15 text-whatsapp"><WhatsAppIcon className="size-5" /></span>
+            <span className="min-w-0">
+              <span className="block text-xs font-bold uppercase tracking-widest text-primary">WhatsApp</span>
+              <span className="mt-1 block text-sm font-semibold">{whatsappDisplayNumber}</span>
+            </span>
+          </a>
+          {emails.map((email) => (
+            <a className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-5 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={`mailto:${email.address}`} key={email.address}>
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary"><Mail className="size-5" aria-hidden="true" /></span>
+              <span className="min-w-0">
+                <span className="block text-xs font-bold uppercase tracking-widest text-primary">{email.label} email</span>
+                <span className="mt-1 block break-all text-sm font-semibold">{email.address}</span>
+              </span>
+            </a>
+          ))}
         </Container>
         <Container className="mt-7">
           <Link className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:gap-3" href="/get-a-quote">Prefer a project outline? Visit the quote page <ArrowUpRight className="size-4" aria-hidden="true" /></Link>

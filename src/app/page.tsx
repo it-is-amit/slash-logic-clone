@@ -5,15 +5,17 @@ import {
   ArrowUpRight,
   Check,
   ChevronRight,
+  Mail,
 } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { Container } from "@/components/container";
 import { HeroSection } from "@/components/hero-section";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { services, industries, projects, commonQuestions } from "@/lib/site-content";
 import { blogArticles } from "@/lib/blog-content";
-import { siteUrl } from "@/lib/site-config";
+import { emails, primaryEmail, siteUrl, whatsappDisplayNumber, whatsappHref, whatsappNumber } from "@/lib/site-config";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -32,6 +34,13 @@ const organizationSchema = {
     "Search engine optimization",
     "Digital marketing",
   ],
+  email: primaryEmail,
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: `+${whatsappNumber}`,
+    contactType: "sales",
+    areaServed: "IN",
+  },
 };
 
 const processSteps = [
@@ -440,6 +449,14 @@ export default function Home() {
           <Reveal className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end lg:justify-self-end">
             <ActionLink href="/contact-us" variant="light" className="w-full sm:w-auto">Get in touch</ActionLink>
             <Link className="inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-foreground/85 transition hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href="/get-a-quote">Share a project outline <ChevronRight className="size-4" aria-hidden="true" /></Link>
+            <a className="inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-foreground/85 transition hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={whatsappHref} target="_blank" rel="noreferrer">
+              <WhatsAppIcon className="size-4 text-whatsapp" /> {whatsappDisplayNumber}
+            </a>
+            {emails.map((email) => (
+              <a className="inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-foreground/85 transition hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={`mailto:${email.address}`} key={email.address}>
+                <Mail className="size-4 text-accent" aria-hidden="true" /> {email.address}
+              </a>
+            ))}
           </Reveal>
         </Container>
       </section>
