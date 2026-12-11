@@ -11,7 +11,7 @@ export const contactDetails = {
   phoneHref: "tel:+919602010307",
   emails: [
     { label: "Projects", address: "slashlogickota@gmail.com" },
-    { label: "General", address: "Info@slaslashlogi.in" },
+    { label: "General", address: "Info@slashlogic.in" },
   ],
 } as const;
 
