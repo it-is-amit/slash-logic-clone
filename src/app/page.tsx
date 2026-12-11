@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   Check,
   ChevronRight,
-  Sparkles,
 } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { Container } from "@/components/container";
@@ -137,35 +136,25 @@ function ProjectCard({ project, className = "" }: { project: (typeof projects)[n
   return (
     <Reveal className={`h-full ${className}`}>
       <a className="project-card group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition duration-300 motion-reduce:transition-none hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={project.url} target="_blank" rel="noreferrer">
-        <div className="relative h-52 overflow-hidden sm:h-72">
+        <div className="relative h-48 overflow-hidden bg-secondary sm:h-64">
           {project.image ? (
-            <Image src={project.image} alt={project.alt ?? ""} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 58vw, 48vw" className="project-art object-cover" />
+            <Image src={project.image} alt={project.alt ?? ""} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 58vw, 48vw" className="project-art object-cover object-top" />
           ) : (
             <div aria-hidden="true" className="absolute inset-0 bg-hero">
               <div className="site-grid-texture absolute inset-0 opacity-25" />
               <div className="absolute -right-16 -top-20 size-64 rounded-full bg-primary/30 blur-2xl" />
               <div className="absolute -left-10 bottom-0 size-56 rounded-full bg-tone-lilac/25 blur-2xl" />
-              <span className="absolute inset-0 grid place-items-center font-display text-7xl font-semibold tracking-tight text-hero-foreground/10 sm:text-8xl">{projectInitials(project.name)}</span>
+              <span className="absolute inset-0 grid place-items-center font-display text-6xl font-semibold tracking-tight text-hero-foreground/15 sm:text-7xl">{projectInitials(project.name)}</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-linear-to-t from-foreground/70 via-foreground/5 to-transparent" />
-          <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-background/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-foreground shadow-md">
-            <Sparkles className="size-4 text-primary" aria-hidden="true" /> Live project
-          </span>
-          <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-background">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-background/80">{project.category}</p>
-              <p className="mt-2 font-display text-2xl font-semibold sm:text-3xl">{project.name}</p>
-            </div>
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground transition-transform duration-300 group-hover:rotate-45 motion-reduce:group-hover:rotate-0 motion-reduce:transition-none">
-              <ArrowUpRight className="size-5" aria-hidden="true" />
-            </span>
-          </div>
         </div>
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary">{project.type}</p>
-          <h3 className="mt-3 font-display text-balance text-xl font-semibold leading-tight sm:text-2xl">{project.title}</h3>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{project.description}</p>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">{project.category}</p>
+          <h3 className="mt-2 font-display text-balance text-xl font-semibold leading-tight sm:text-2xl">{project.name}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+          <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold text-primary transition-all group-hover:gap-3">
+            Visit live site <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
         </div>
       </a>
     </Reveal>
