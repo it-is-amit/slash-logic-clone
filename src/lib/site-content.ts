@@ -659,6 +659,30 @@ export const projects: Project[] = [
     service: "Software development",
     industry: "Pharmaceuticals",
   },
+  {
+    slug: "bkit-kota",
+    name: "BKIT Kota",
+    category: "Website · Education",
+    type: "Institution website",
+    title: "Courses, admissions and campus life.",
+    description:
+      "A website for Bal Krishan Institute of Technology, Kota — courses, admissions, training and placement, plus campus news and events.",
+    url: "https://bkitkota.com/",
+    service: "Website development",
+    industry: "Education",
+  },
+  {
+    slug: "sbp-chem",
+    name: "SBP-Chem",
+    category: "Website · Manufacturing",
+    type: "Corporate website",
+    title: "A manufacturer's site, explained clearly.",
+    description:
+      "A corporate website for SBP-Chem Pvt. Ltd., a Kota-based manufacturer of stable bleaching powder under the Chambal brand.",
+    url: "https://sbpchem.com/",
+    service: "Website development",
+    industry: "Manufacturing",
+  },
 ];
 
 export const commonQuestions = [
