@@ -1,10 +1,10 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
-import { ArrowUpRight, ClipboardList, MessageSquareText } from "lucide-react";
+import { ArrowUpRight, ClipboardList, Mail, MessageSquareText } from "lucide-react";
 import { Container } from "@/components/container";
 import { PageIntro } from "@/components/page-intro";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { whatsappHref } from "@/lib/site-config";
+import { primaryEmail, whatsappDisplayNumber, whatsappHref } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Get a Project Quote | Slash Logic",
@@ -64,6 +64,14 @@ export default function GetAQuotePage() {
             <a className="group mt-10 inline-flex min-h-14 items-center justify-center gap-3 self-start rounded-full bg-whatsapp px-6 py-3 text-base font-bold text-whatsapp-foreground shadow-md transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:brightness-110 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={whatsappHref} target="_blank" rel="noreferrer">
               <WhatsAppIcon className="size-5" /> Start on WhatsApp <ArrowUpRight className="size-5 transition-transform group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-y-0 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
             </a>
+            <div className="mt-5 space-y-2 text-sm">
+              <p className="inline-flex items-center gap-2 text-hero-muted">
+                <WhatsAppIcon className="size-4 shrink-0 text-whatsapp" /> {whatsappDisplayNumber}
+              </p>
+              <a className="inline-flex items-center gap-2 rounded-sm text-hero-muted transition hover:text-hero-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={`mailto:${primaryEmail}`}>
+                <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" /> {primaryEmail}
+              </a>
+            </div>
           </aside>
         </Container>
         <Container className="mt-7">

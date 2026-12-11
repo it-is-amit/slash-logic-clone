@@ -5,16 +5,17 @@ import {
   ArrowUpRight,
   Check,
   ChevronRight,
-  Sparkles,
+  Mail,
 } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { Container } from "@/components/container";
 import { HeroSection } from "@/components/hero-section";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import { services, industries, projectConcepts, commonQuestions } from "@/lib/site-content";
+import { services, industries, projects, commonQuestions } from "@/lib/site-content";
 import { blogArticles } from "@/lib/blog-content";
-import { siteUrl } from "@/lib/site-config";
+import { emails, primaryEmail, siteUrl, whatsappDisplayNumber, whatsappHref, whatsappNumber } from "@/lib/site-config";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -33,6 +34,13 @@ const organizationSchema = {
     "Search engine optimization",
     "Digital marketing",
   ],
+  email: primaryEmail,
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: `+${whatsappNumber}`,
+    contactType: "sales",
+    areaServed: "IN",
+  },
 };
 
 const processSteps = [
@@ -124,38 +132,46 @@ function ServiceTile({ slug, number, tone, className = "" }: { slug: string; num
   );
 }
 
-function ConceptCard({ project, className = "" }: { project: (typeof projectConcepts)[number]; className?: string }) {
+function projectInitials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+}
+
+function ProjectCard({ project, className = "" }: { project: (typeof projects)[number]; className?: string }) {
   return (
     <Reveal className={`h-full ${className}`}>
-      <Link className="project-card group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition duration-300 motion-reduce:transition-none hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={`/portfolio/${project.slug}`}>
-        <div className="relative h-52 overflow-hidden sm:h-72">
-          <Image src={project.image} alt={project.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 58vw, 48vw" className="project-art object-cover" />
-          <div className="absolute inset-0 bg-linear-to-t from-foreground/70 via-foreground/5 to-transparent" />
-          <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-background/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-foreground shadow-md">
-            <Sparkles className="size-4 text-primary" aria-hidden="true" /> Concept
-          </span>
-          <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-background">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-background/80">{project.category}</p>
-              <p className="mt-2 font-display text-2xl font-semibold sm:text-3xl">{project.name}</p>
+      <a className="project-card group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition duration-300 motion-reduce:transition-none hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={project.url} target="_blank" rel="noreferrer">
+        <div className="relative h-48 overflow-hidden bg-secondary sm:h-64">
+          {project.image ? (
+            <Image src={project.image} alt={project.alt ?? ""} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 58vw, 48vw" className="project-art object-cover object-top" />
+          ) : (
+            <div aria-hidden="true" className="absolute inset-0 bg-hero">
+              <div className="site-grid-texture absolute inset-0 opacity-25" />
+              <div className="absolute -right-16 -top-20 size-64 rounded-full bg-primary/30 blur-2xl" />
+              <div className="absolute -left-10 bottom-0 size-56 rounded-full bg-tone-lilac/25 blur-2xl" />
+              <span className="absolute inset-0 grid place-items-center font-display text-6xl font-semibold tracking-tight text-hero-foreground/15 sm:text-7xl">{projectInitials(project.name)}</span>
             </div>
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground transition-transform duration-300 group-hover:rotate-45 motion-reduce:group-hover:rotate-0 motion-reduce:transition-none">
-              <ArrowUpRight className="size-5" aria-hidden="true" />
-            </span>
-          </div>
+          )}
         </div>
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary">{project.type}</p>
-          <h3 className="mt-3 font-display text-balance text-xl font-semibold leading-tight sm:text-2xl">{project.title}</h3>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{project.description}</p>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">{project.category}</p>
+          <h3 className="mt-2 font-display text-balance text-xl font-semibold leading-tight sm:text-2xl">{project.name}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+          <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold text-primary transition-all group-hover:gap-3">
+            Visit live site <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
         </div>
-      </Link>
+      </a>
     </Reveal>
   );
 }
 
 export default function Home() {
-  const homeConcepts = projectConcepts.slice(0, 2);
+  const homeProjects = projects.slice(0, 4);
   const homeIndustries = industries.slice(0, 6);
   const homeArticles = blogArticles.slice(0, 2);
   const technologyTags = ["Next.js", "React", "Python", "FastAPI", "n8n", "AWS", "PostgreSQL", "OpenAI"];
@@ -311,18 +327,20 @@ export default function Home() {
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="04 / Concept work"
-              title="Explore illustrative design concepts."
-              description="Illustrative website and app concepts, not client projects or performance claims."
+              eyebrow="04 / Selected work"
+              title="Real projects, live today."
+              description="Websites and portals built for businesses across India. Every card opens the live site."
             />
           </Reveal>
           <div className="mt-9 grid items-stretch gap-5 lg:mt-12 lg:grid-cols-12">
-            <ConceptCard className="lg:col-span-7" project={homeConcepts[0]} />
-            <ConceptCard className="lg:col-span-5" project={homeConcepts[1]} />
+            <ProjectCard className="lg:col-span-7" project={homeProjects[0]} />
+            <ProjectCard className="lg:col-span-5" project={homeProjects[1]} />
+            <ProjectCard className="lg:col-span-6" project={homeProjects[2]} />
+            <ProjectCard className="lg:col-span-6" project={homeProjects[3]} />
           </div>
           <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Names and screens are illustrative.</p>
-            <ActionLink href="/portfolio" variant="outline" icon="right">View all concepts</ActionLink>
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Each project links to its live website.</p>
+            <ActionLink href="/portfolio" variant="outline" icon="right">View all work</ActionLink>
           </div>
         </Container>
       </section>
@@ -431,6 +449,14 @@ export default function Home() {
           <Reveal className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end lg:justify-self-end">
             <ActionLink href="/contact-us" variant="light" className="w-full sm:w-auto">Get in touch</ActionLink>
             <Link className="inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-foreground/85 transition hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href="/get-a-quote">Share a project outline <ChevronRight className="size-4" aria-hidden="true" /></Link>
+            <a className="inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-foreground/85 transition hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={whatsappHref} target="_blank" rel="noreferrer">
+              <WhatsAppIcon className="size-4 text-whatsapp" /> {whatsappDisplayNumber}
+            </a>
+            {emails.map((email) => (
+              <a className="inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-foreground/85 transition hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={`mailto:${email.address}`} key={email.address}>
+                <Mail className="size-4 text-accent" aria-hidden="true" /> {email.address}
+              </a>
+            ))}
           </Reveal>
         </Container>
       </section>

@@ -584,54 +584,116 @@ export const techAreas = [
   },
 ];
 
-export const projectConcepts = [
+export type Project = {
+  slug: string;
+  name: string;
+  category: string;
+  type: string;
+  title: string;
+  description: string;
+  image?: string;
+  alt?: string;
+  url: string;
+  service: string;
+  industry: string;
+};
+
+export const projects: Project[] = [
   {
-    slug: "northline-website-concept",
-    name: "Northline",
-    category: "Website · Digital services",
-    type: "Website concept",
-    conceptBrief: "How might a business explain a broad digital-services offer without crowding its first page?",
-    designExplorations: ["Service information hierarchy", "Clear routes between capabilities", "A focused contact path"],
-    title: "A clear home for digital services.",
+    slug: "vahan-junction",
+    name: "Vahan Junction",
+    category: "Website · Two-wheeler servicing",
+    type: "Business website",
+    title: "Two-wheeler service, easy to book.",
     description:
-      "A conceptual business website exploring how service information and a contact path could work together.",
-    image: "/concept-morrow.jpg",
-    alt: "Conceptual desktop website interface for a digital services company",
+      "A multi-brand bike servicing and repair website with online booking, service packages and city hubs across Pune, Hyderabad and Bengaluru.",
+    image: "/projects/vahan-junction.jpg",
+    alt: "Vahan Junction website homepage showing a motorcycle in a service workshop",
+    url: "https://vahanjunction.com/",
     service: "Website development",
-    industry: "Professional services & startups",
-    layout: "feature" as const,
+    industry: "Automotive services",
   },
   {
-    slug: "morrow-store-concept",
-    name: "Morrow",
-    category: "E-commerce · Retail",
-    type: "Store concept",
-    conceptBrief: "How might a small product catalogue make browsing and the next step feel clear?",
-    designExplorations: ["Product category structure", "Retail product discovery", "A considered route toward checkout"],
-    title: "An online shop that feels clear.",
+    slug: "luv-kush-nursing-home",
+    name: "Luv Kush Nursing Home",
+    category: "Website · Healthcare",
+    type: "Healthcare website",
+    title: "Specialist care, easier to reach.",
     description:
-      "An illustrative retail store exploring product discovery, category browsing and a considered route to checkout.",
-    image: "/concept-juniper.jpg",
-    alt: "Conceptual online retail store with product categories and a product grid",
-    service: "E-commerce development",
-    industry: "E-commerce & retail",
-    layout: "side" as const,
+      "A multi-specialty hospital website in Kota with doctor profiles, department pages and online appointment booking.",
+    image: "/projects/luv-kush-nursing-home.jpg",
+    alt: "Luv Kush Nursing Home website homepage with two doctors and appointment buttons",
+    url: "https://lknhkota.com/",
+    service: "Website development",
+    industry: "Healthcare",
   },
   {
-    slug: "forma-app-concept",
-    name: "Forma",
-    category: "Mobile app · Productivity",
-    type: "App concept",
-    conceptBrief: "How might a daily planning app bring priorities and progress into one calm screen?",
-    designExplorations: ["Mobile task planning", "Priority cues", "A compact progress overview"],
-    title: "Daily tasks, made easier to see.",
+    slug: "ramsiya-advance-skills",
+    name: "Ramsiya Advance Skills",
+    category: "Website · Construction & skills",
+    type: "Corporate website",
+    title: "Construction, skills and CSR in one place.",
     description:
-      "A conceptual productivity app exploring task planning, priorities and a simple progress overview.",
-    image: "/concept-forma.jpg",
-    alt: "Conceptual mobile productivity app showing task cards and a progress overview",
-    service: "Mobile app development",
-    industry: "Professional services & startups",
-    layout: "wide" as const,
+      "A corporate website for a Baran-based company working across construction, skill development and CSR projects.",
+    image: "/projects/ramsiya-advance-skills.jpg",
+    alt: "Ramsiya Advance Skills website homepage with a construction site hero image",
+    url: "https://ramsiya.com/",
+    service: "Website development",
+    industry: "Construction & skill development",
+  },
+  {
+    slug: "highway-agro-india",
+    name: "Highway Agro India",
+    category: "Website · Infrastructure",
+    type: "Corporate website",
+    title: "Infrastructure and skilling, explained clearly.",
+    description:
+      "A corporate website covering civil infrastructure work — water treatment plants, roads and buildings — alongside skill development programmes.",
+    image: "/projects/highway-agro-india.jpg",
+    alt: "Highway Agro India website homepage with a building photographed from below",
+    url: "https://agroindiaab.com/",
+    service: "Website development",
+    industry: "Infrastructure & skill development",
+  },
+  {
+    slug: "alson-pharma",
+    name: "Alson Pharma",
+    category: "Web portal · Pharmaceuticals",
+    type: "Staff portal",
+    title: "A secure sign-in for staff.",
+    description:
+      "A staff login portal for Alson Pharma Private Limited, with email sign-in and password reset.",
+    image: "/projects/alson-pharma.jpg",
+    alt: "Alson Pharma Private Limited logo",
+    url: "https://alsonpharma.in/login",
+    service: "Software development",
+    industry: "Pharmaceuticals",
+  },
+  {
+    slug: "bkit-kota",
+    name: "BKIT Kota",
+    category: "Website · Education",
+    type: "Institution website",
+    title: "Courses, admissions and campus life.",
+    description:
+      "A website for Bal Krishan Institute of Technology, Kota — courses, admissions, training and placement, plus campus news and events.",
+    image: "/projects/bkit-kota.jpg",
+    alt: "Bal Krishna Institute of Technology website homepage showing the campus building",
+    url: "https://bkitkota.com/",
+    service: "Website development",
+    industry: "Education",
+  },
+  {
+    slug: "sbp-chem",
+    name: "SBP-Chem",
+    category: "Website · Manufacturing",
+    type: "Corporate website",
+    title: "A manufacturer's site, explained clearly.",
+    description:
+      "A corporate website for SBP-Chem Pvt. Ltd., a Kota-based manufacturer of stable bleaching powder under the Chambal brand.",
+    url: "https://sbpchem.com/",
+    service: "Website development",
+    industry: "Manufacturing",
   },
 ];
 

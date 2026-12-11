@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogArticles } from "@/lib/blog-content";
 import { getRequestSiteOrigin } from "@/lib/request-site-url";
-import { projectConcepts, services } from "@/lib/site-content";
+import { services } from "@/lib/site-content";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +25,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     ...staticRoutes,
     ...services.map((service) => `/services/${service.slug}`),
-    ...projectConcepts.map((project) => `/portfolio/${project.slug}`),
     ...blogArticles.map((article) => `/blog/${article.slug}`),
   ];
 

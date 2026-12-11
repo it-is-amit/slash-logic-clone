@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { BrandMark } from "@/components/brand-mark";
 import { Container } from "@/components/container";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { whatsappHref } from "@/lib/site-config";
+import { emails, whatsappDisplayNumber, whatsappHref } from "@/lib/site-config";
 
 const footerGroups = [
   {
@@ -68,6 +68,22 @@ export function SiteFooter() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-hero-muted">
               Websites, software, mobile apps, focused AI chatbots and digital marketing for businesses.
             </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              <li>
+                <a className="inline-flex items-center gap-2 rounded-sm text-hero-muted transition hover:text-hero-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={whatsappHref} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="size-4 shrink-0 text-whatsapp" />
+                  {whatsappDisplayNumber}
+                </a>
+              </li>
+              {emails.map((email) => (
+                <li key={email.address}>
+                  <a className="inline-flex items-center gap-2 rounded-sm text-hero-muted transition hover:text-hero-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={`mailto:${email.address}`}>
+                    <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                    {email.address}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           {footerGroups.map((group) => (
             <div className="lg:col-span-3" key={group.title}>

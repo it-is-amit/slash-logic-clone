@@ -1,11 +1,11 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, CircleHelp } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, CircleHelp, Mail } from "lucide-react";
 import { ActionLink } from "@/components/action-link";
 import { Container } from "@/components/container";
 import { PageIntro } from "@/components/page-intro";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { whatsappHref } from "@/lib/site-config";
+import { primaryEmail, whatsappHref } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Careers | Slash Logic",
@@ -46,6 +46,9 @@ export default function CareerPage() {
             </div>
             <a className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-whatsapp px-5 py-3 text-sm font-bold text-whatsapp-foreground transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={whatsappHref} target="_blank" rel="noreferrer">
               <WhatsAppIcon className="size-5" /> Ask on WhatsApp <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-y-0 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
+            </a>
+            <a className="mt-4 inline-flex items-center gap-2 self-start rounded-sm text-sm font-semibold text-primary transition hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={`mailto:${primaryEmail}`}>
+              <Mail className="size-4" aria-hidden="true" /> {primaryEmail}
             </a>
           </aside>
         </Container>

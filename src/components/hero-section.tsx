@@ -11,17 +11,17 @@ export function HeroSection() {
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-hero via-hero to-primary/20" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-12 -z-10 size-96 rounded-full bg-primary/25 blur-3xl" />
-      <div className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 overflow-hidden lg:block">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden lg:block">
         <Image
           src="/hero-creative-bg.webp"
           alt=""
           fill
           priority
-          sizes="50vw"
-          className="hero-backdrop object-cover object-right"
+          sizes="100vw"
+          className="object-cover object-right [mask-image:linear-gradient(to_right,transparent_0%,black_16%,black_100%)]"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-hero/75 via-hero/20 to-transparent" />
-        <div className="absolute inset-0 bg-linear-to-t from-hero/50 via-transparent to-hero/15" />
+        <div className="absolute inset-0 bg-linear-to-r from-hero from-5% via-hero/45 via-42% to-transparent to-72%" />
+        <div className="absolute inset-0 bg-linear-to-t from-hero via-hero/15 via-35% to-hero/20" />
       </div>
       <div aria-hidden="true" className="site-noise pointer-events-none absolute inset-0 z-0 opacity-10 mix-blend-soft-light" />
 

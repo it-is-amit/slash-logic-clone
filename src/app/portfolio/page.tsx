@@ -4,8 +4,8 @@ import { PageIntro } from "@/components/page-intro";
 import { ProjectExplorer } from "@/components/project-explorer";
 
 export const metadata = pageMetadata({
-  title: "Concept Work | Slash Logic",
-  description: "Browse illustrative website, e-commerce and mobile app concepts from Slash Logic.",
+  title: "Work | Slash Logic",
+  description: "Live websites and web portals built by Slash Logic for businesses across India.",
   canonical: "/portfolio",
 });
 
@@ -13,11 +13,11 @@ export default function PortfolioPage() {
   return (
     <main className="bg-background text-foreground">
       <PageIntro
-        eyebrow="Our work / Illustrative concepts"
-        title="See digital concepts in context."
-        description="Explore illustrative website, store and app ideas."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Concept work" }]}
-        sideNote={{ label: "A clear distinction", text: "These are concepts, not client projects or measured outcomes." }}
+        eyebrow="Our work / Live projects"
+        title="Websites and portals you can open right now."
+        description="A selection of live websites and web portals built for businesses across India."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Work" }]}
+        sideNote={{ label: "What you're seeing", text: "Every project below links to its live site. Descriptions follow the public content of that site." }}
         image={{ src: "/blue-glass-atmosphere.jpg", alt: "" }}
         imageLayout="background"
       />
